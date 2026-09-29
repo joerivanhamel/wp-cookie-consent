@@ -1,0 +1,70 @@
+.lcc,.lcc *{box-sizing:border-box}
+.lcc{position:fixed;inset:0;z-index:2147483000;pointer-events:none;font-family:inherit;font-size:var(--lcc-font,15px);line-height:1.5;color:var(--lcc-text,#1f2937);-webkit-font-smoothing:antialiased;text-align:left}
+.lcc [hidden]{display:none!important}
+.lcc-overlay{position:absolute;inset:0;background:rgba(0,0,0,.45);pointer-events:auto}
+.lcc-banner,.lcc-prefs,.lcc-revisit{pointer-events:auto}
+.lcc-banner{position:absolute;outline:none;background:var(--lcc-bg,#fff);color:var(--lcc-text,#1f2937);padding:20px 24px;border-radius:var(--lcc-radius,12px);box-shadow:var(--lcc-shadow,0 10px 40px rgba(0,0,0,.18));width:calc(100% - 32px);max-width:var(--lcc-w,420px);max-height:calc(100% - 32px);overflow:auto}
+.lcc-title{margin:0 0 8px;padding:0;font-size:1.15em;font-weight:700;line-height:1.3;color:inherit;font-family:inherit}
+.lcc-msg{margin:0;padding:0;color:inherit;font-size:1em}
+.lcc a{color:var(--lcc-link,#2563eb);text-decoration:underline}
+.lcc-links{white-space:normal}
+.lcc-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.lcc-btn{display:inline-block;font-family:inherit;font-size:var(--lcc-btn-size,1em);font-weight:600;line-height:1.2;padding:.65em 1.25em;margin:0;border:2px solid transparent;border-radius:var(--lcc-btn-radius,8px);cursor:pointer;background:none;color:inherit;text-decoration:none;text-transform:none;letter-spacing:normal;box-shadow:none;transition:opacity .15s}
+.lcc-btn:hover{opacity:.85}
+.lcc-btn:focus-visible,.lcc-close:focus-visible,.lcc-revisit:focus-visible,.lcc-switch input:focus-visible+.lcc-slider{outline:3px solid var(--lcc-accent,#2563eb);outline-offset:2px}
+.lcc-btn--primary{background:var(--lcc-pri-bg,#111827);color:var(--lcc-pri-text,#fff);border-color:var(--lcc-pri-bg,#111827)}
+.lcc-btn--secondary{background:transparent;color:var(--lcc-sec-text,#111827);border-color:var(--lcc-sec-text,#111827)}
+.lcc--sec-filled .lcc-btn--secondary{background:var(--lcc-sec-bg,#e5e7eb);border-color:var(--lcc-sec-bg,#e5e7eb)}
+.lcc--sec-text .lcc-btn--secondary{background:none;border-color:transparent;text-decoration:underline;padding-left:.5em;padding-right:.5em}
+.lcc-close{position:absolute;top:8px;right:8px;width:32px;height:32px;padding:0;border:0;background:none;color:inherit;font-size:22px;line-height:1;cursor:pointer;opacity:.6;border-radius:50%}
+.lcc-close:hover{opacity:1}
+
+/* Layouts */
+.lcc--box-bottom-left .lcc-banner{left:16px;bottom:16px}
+.lcc--box-bottom-right .lcc-banner{right:16px;bottom:16px}
+.lcc--modal-center .lcc-banner{left:50%;top:50%;transform:translate(-50%,-50%)}
+.lcc--bar-bottom .lcc-banner,.lcc--bar-top .lcc-banner{left:0;right:0;width:100%;max-width:none;border-radius:0;display:flex;align-items:center;gap:24px;padding:16px 24px}
+.lcc--bar-bottom .lcc-banner{bottom:0}
+.lcc--bar-top .lcc-banner{top:0}
+.lcc--bar-bottom .lcc-body,.lcc--bar-top .lcc-body{flex:1 1 auto;min-width:0}
+.lcc--bar-bottom .lcc-actions,.lcc--bar-top .lcc-actions{margin-top:0;flex:0 0 auto}
+.lcc--bar-bottom .lcc-close,.lcc--bar-top .lcc-close{position:static;flex:0 0 auto}
+
+/* Preferences panel */
+.lcc-prefs{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,.45)}
+.lcc-prefs-inner{position:relative;background:var(--lcc-bg,#fff);color:var(--lcc-text,#1f2937);border-radius:var(--lcc-radius,12px);box-shadow:var(--lcc-shadow,0 10px 40px rgba(0,0,0,.18));width:100%;max-width:560px;max-height:100%;overflow:auto;padding:24px;outline:none}
+.lcc-cats{margin:16px 0 0;border-top:1px solid rgba(128,128,128,.25)}
+.lcc-cat{padding:14px 0;border-bottom:1px solid rgba(128,128,128,.25)}
+.lcc-cat-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.lcc-cat-name{font-weight:600;margin:0;cursor:pointer}
+.lcc-cat-desc{margin:6px 0 0;padding:0;font-size:.93em;opacity:.85}
+.lcc-always{font-size:.85em;font-weight:600;color:var(--lcc-accent,#2563eb);white-space:nowrap}
+.lcc-switch{position:relative;display:inline-block;width:44px;height:24px;flex:0 0 auto;margin:0}
+.lcc-switch input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer;z-index:1}
+.lcc-slider{position:absolute;inset:0;background:#c4c9d1;border-radius:24px;transition:background .2s}
+.lcc-slider:before{content:"";position:absolute;width:18px;height:18px;left:3px;top:3px;background:#fff;border-radius:50%;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .2s}
+.lcc-switch input:checked+.lcc-slider{background:var(--lcc-accent,#2563eb)}
+.lcc-switch input:checked+.lcc-slider:before{transform:translateX(20px)}
+
+/* Floating re-open button */
+.lcc-revisit{position:absolute;bottom:16px;left:16px;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:var(--lcc-pri-bg,#111827);color:var(--lcc-pri-text,#fff);box-shadow:0 4px 16px rgba(0,0,0,.25);cursor:pointer;display:flex;align-items:center;justify-content:center}
+.lcc-revisit--right{left:auto;right:16px}
+.lcc-revisit svg{width:24px;height:24px;fill:currentColor}
+
+/* Blocked embed placeholder (lives in page content) */
+.lcc-embed{padding:24px;background:#f1f3f5;color:#1f2937;text-align:center;border-radius:8px;font-size:15px;line-height:1.5;margin:0 0 1em}
+.lcc-embed p{margin:0 0 12px}
+
+@media (max-width:640px){
+	.lcc-banner{left:12px!important;right:12px!important;bottom:12px!important;top:auto!important;transform:none!important;width:auto;max-width:none;display:block;padding:18px 20px}
+	.lcc--bar-top .lcc-banner{top:0!important;bottom:auto!important;left:0!important;right:0!important}
+	.lcc--bar-bottom .lcc-banner{left:0!important;right:0!important;bottom:0!important}
+	.lcc--bar-bottom .lcc-banner,.lcc--bar-top .lcc-banner{display:block;padding:18px 20px}
+	.lcc--bar-bottom .lcc-actions,.lcc--bar-top .lcc-actions{margin-top:14px}
+	.lcc--bar-bottom .lcc-close,.lcc--bar-top .lcc-close{position:absolute}
+	.lcc-actions .lcc-btn{flex:1 1 auto;text-align:center}
+}
+@media (prefers-reduced-motion:no-preference){
+	.lcc-banner,.lcc-prefs-inner{animation:lccFade .25s ease-out}
+	@keyframes lccFade{from{opacity:0}to{opacity:1}}
+}

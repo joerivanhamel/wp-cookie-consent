@@ -1,0 +1,9 @@
+.lcc-wrap .lcc-tab{padding-top:8px}
+.lcc-wrap h2.title{margin-top:1.5em;padding-bottom:6px;border-bottom:1px solid #dcdcde}
+.lcc-wrap .form-table th{width:260px}
+.lcc-wrap textarea.code{font-family:Consolas,Monaco,monospace;font-size:12px}
+.lcc-wrap .lcc-reset{margin-left:12px}
+.lcc-help{max-width:900px}
+.lcc-help pre{background:#fff;border:1px solid #dcdcde;padding:12px;overflow:auto;font-size:12px}
+.lcc-help .lcc-table{margin:8px 0 16px}
+.lcc-help code{font-size:12px}
