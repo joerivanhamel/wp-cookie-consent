@@ -6,6 +6,10 @@ This folder is self-contained, so you can copy it anywhere.
 
 ## Setup
 
+Run `./setup.sh`. It creates a virtual environment, installs everything and runs the offline test.
+
+Or do it by hand:
+
 ```bash
 pip install -r requirements.txt
 playwright install chromium
@@ -38,6 +42,19 @@ The results are added to `results/rankings.csv`, one row per query and domain. A
 - If Google shows a CAPTCHA (`/sorry/`), the run stops. Increase `delay_seconds` and track fewer queries per run.
 - Results follow the IP address of the machine or VPN the tracker runs on. `gl`/`hl` only set the country and language.
 - Next steps: compare against Search Console, location targeting (`uule`), and scheduling.
+
+## Check that it works
+
+1. Fill in `baseline.csv` with the positions you see when you search by hand.
+2. Optional: in Search Console, go to Performance, set the date to the day of the run, then Export → CSV, and take `Queries.csv` from the download.
+3. Run the comparison:
+
+```bash
+python tracker.py run --headed
+python compare.py --baseline baseline.csv --gsc Queries.csv
+```
+
+Each comparison gets `OK` if the tracker is within ±3 positions (change this with `--tolerance`), otherwise `CHECK`. Search Console only has data for your own site, and its position is an average, so small gaps are expected.
 
 ## Test
 
